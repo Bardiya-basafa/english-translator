@@ -1,0 +1,25 @@
+# Core (training, evaluation, inference). On Colab/Kaggle torch is preinstalled:
+# do not reinstall or pin it, or the CUDA build can break.
+torch>=2.1
+numpy>=1.24
+pyyaml>=6.0
+sentencepiece>=0.1.99
+sacrebleu>=2.3
+datasets>=2.16
+huggingface_hub>=0.20
+
+# Optional logging
+wandb>=0.16
+
+# Serving and demo
+fastapi>=0.100
+uvicorn>=0.23
+pydantic>=2.0
+gradio>=4.0
+
+# Public baseline only (reference numbers, never used by our model)
+transformers>=4.36
+
+# Tests
+pytest>=7.4
+httpx>=0.24

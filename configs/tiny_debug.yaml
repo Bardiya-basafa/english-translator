@@ -1,0 +1,49 @@
+# Smoke-test config: runs the whole pipeline end to end in a few minutes
+# on a laptop CPU. Not meant to produce a usable model.
+data:
+  src_lang: en
+  tgt_lang: fa
+  dataset: Helsinki-NLP/opus-100
+  dataset_config: en-fa
+  data_dir: data_tiny
+  max_words: 40
+  max_chars: 300
+  max_ratio: 2.5
+  max_train_pairs: 50000
+  max_subwords: 64
+
+tokenizer:
+  vocab_size: 4000
+  model_type: bpe
+  character_coverage: 0.9995
+  input_sentence_size: 200000
+  model_prefix: ""
+
+model:
+  vocab_size: 4000
+  d_model: 128
+  n_heads: 4
+  enc_layers: 2
+  dec_layers: 2
+  d_ff: 256
+  dropout: 0.1
+
+train:
+  out_dir: runs/tiny_debug
+  seed: 1
+  max_steps: 300
+  max_tokens: 2000
+  max_sentences: 128
+  bucket_size: 10000
+  accum: 1
+  lr: 0.001
+  warmup_steps: 100
+  amp: true
+  num_workers: 0
+  log_every: 20
+  save_every: 100
+  avg_every: 100
+  keep_avg: 3
+  eval_every: 100
+  eval_sentences: 50
+  eval_batch_size: 32

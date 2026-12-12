@@ -1,0 +1,70 @@
+# English <-> Persian, one bidirectional model, ~52M parameters.
+# Sized for a free Colab T4 (fp16, ~8 GB peak) and resumable across sessions.
+data:
+  src_lang: en
+  tgt_lang: fa
+  dataset: Helsinki-NLP/opus-100
+  dataset_config: en-fa
+  data_dir: data
+  flores_repo: openlanguagedata/flores_plus
+  flores_src: eng_Latn
+  flores_tgt: pes_Arab
+  min_words: 1
+  max_words: 100
+  max_chars: 600
+  max_ratio: 2.5
+  min_script_frac_fa: 0.5
+  min_script_frac_en: 0.9
+  max_train_pairs: 0
+  max_subwords: 128
+
+tokenizer:
+  vocab_size: 16000
+  model_type: bpe
+  character_coverage: 0.9995
+  input_sentence_size: 2000000
+  model_prefix: ""            # empty = <data.data_dir>/spm/joint
+
+model:
+  vocab_size: 16000
+  d_model: 512
+  n_heads: 8
+  enc_layers: 6
+  dec_layers: 6
+  d_ff: 2048
+  dropout: 0.1
+  attn_dropout: 0.0
+  act_dropout: 0.0
+  max_positions: 1024
+  fused_attention: true
+
+train:
+  out_dir: runs/base_small
+  device: auto                # auto | cuda | cpu
+  seed: 1234
+  max_steps: 50000
+  max_tokens: 6000
+  max_sentences: 512
+  bucket_size: 100000
+  accum: 2
+  lr: 0.0005
+  warmup_steps: 4000
+  betas: [0.9, 0.98]
+  adam_eps: 1.0e-9
+  weight_decay: 0.0
+  clip_norm: 1.0
+  label_smoothing: 0.1
+  amp: true
+  num_workers: 2
+  log_every: 100
+  save_every: 1000
+  avg_every: 2000
+  keep_avg: 8
+  eval_every: 2000
+  eval_sentences: 500
+  eval_batch_size: 64
+  max_minutes: 0
+  hub_repo: ""                # e.g. <hf-username>/en-fa-ckpt (needed on Kaggle)
+  hub_every: 5000             # multiple of save_every
+  wandb_project: ""
+  wandb_run_name: ""
